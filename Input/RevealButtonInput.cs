@@ -58,16 +58,17 @@ internal class RevealButtonInput()
         if (revealed is null) return;
 
         var pins = new List<MapObject>();
-        if (pins.Count == 0)
-        {
-            return; // Don't break things if no pins are revealed
-        }
+        
         foreach (var pin in root.Children)
         {
             if (pin.isActiveAndEnabled && revealed.Contains(pin.name))
             {
                 pins.Add(pin);
             }
+        }
+        if (pins.Count == 0)
+        {
+            return; // Don't break things if no pins are revealed
         }
         _index = _index + 1;
         if (_index >= pins.Count || _index < 0)
