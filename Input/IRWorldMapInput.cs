@@ -12,7 +12,7 @@ internal abstract class IRWorldMapInput(string name, Func<PlayerAction> getPlaye
 {
     public override bool UseCondition()
     {
-        return ItemChangerMod.Modules?.Get<IRModule>() is not null;
+        return ItemChanger.Internal.Ref.Settings is not null && ItemChangerMod.Modules?.Get<IRModule>() is not null;
     }
 
     public override bool ActiveCondition()

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using RandomizerMod.RandomizerData;
+using UnityEngine;
 
 namespace ItemReveal;
 
@@ -49,8 +50,12 @@ public class IRMenuPage
                 itemButtons.Add(name, b);
                 return b;
             }).ToArray();
+            // Scale to text length
+            float widest = buttons.Max(b => b.Text.preferredWidth) * 0.7f; // Buttons scale size by 0.7 by default
+            float spacing = Mathf.Max(350f, widest + 40f);
+            int columns = Mathf.Min(4, buttons.Length);
             // Holds all items in the pool
-            new MultiGridItemPanel(groupPage, 8, 4, 60f, 350f, new UnityEngine.Vector2(0, 250), buttons);
+            new MultiGridItemPanel(groupPage, 8, columns, 60f, spacing, new UnityEngine.Vector2(0, 250), buttons);
             var groupPageButton = new SmallButton(_itemPage, group);
             groupPageButton.AddHideAndShowEvent(_itemPage, groupPage);
             groupButtons.Add(groupPageButton);

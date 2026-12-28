@@ -24,25 +24,29 @@ internal class RevealButtonInput()
     private IEnumerator TrackPress()
     {
         _tracking = true;
-        var button = InputHandler.Instance.inputActions.jump;
-        float start = Time.unscaledTime;
-        bool wasHold = false;
-        while (button.IsPressed)
+        try
         {
-            if (!wasHold && Time.unscaledTime - start >= HoldSeconds)
+            var button = InputHandler.Instance.inputActions.jump;
+            float start = Time.unscaledTime;
+            bool wasHold = false;
+            while (button.IsPressed)
             {
-                wasHold = true;
-                FilterPins();
+                if (!wasHold && Time.unscaledTime - start >= HoldSeconds)
+                {
+                    wasHold = true;
+                    FilterPins();
+                }
+                yield return null;
             }
-            yield return null;
-        }
 
-        if (!wasHold && ActiveCondition())
-        {
+            if (!wasHold && ActiveCondition())
+            {
 
-            CyclePan();
+                CyclePan();
+            }
+        } finally {
+            _tracking = false;
         }
-        _tracking = false;
     }
 
     private void CyclePan()
@@ -54,7 +58,10 @@ internal class RevealButtonInput()
         if (revealed is null) return;
 
         var pins = new List<MapObject>();
-
+        if (pins.Count == 0)
+        {
+            return; // Don't break things if no pins are revealed
+        }
         foreach (var pin in root.Children)
         {
             if (pin.isActiveAndEnabled && revealed.Contains(pin.name))
