@@ -42,7 +42,7 @@
     <!-- The folder that exports will be generated in -->
     <ExportDir>Output</ExportDir>
   </PropertyGroup>
-  <Target Condition="'$(Configuration)' == 'Release'" Name="PackageMod" AfterTargets="PostBuildEvent">
+  <Target Name="PackageMod" AfterTargets="PostBuildEvent">
     <RemoveDir Condition="Exists('$(ExportDir)')" Directories="$(ExportDir)" />
     <MakeDir Directories="$(ExportDir)" />
     <MakeDir Directories="$(ExportDir)/zip" />
@@ -54,7 +54,7 @@
     <PropertyGroup>
       <OutputFileString>$(AssemblyVersion)</OutputFileString>
     </PropertyGroup>
-    <WriteLinesToFile File="Version.txt" Lines="$(OutputFileString)" Overwrite="true" Encoding="UTF-8" />
+    <WriteLinesToFile Condition="'$(Configuration)' == 'Release'" File="Version.txt" Lines="$(OutputFileString)" Overwrite="true" Encoding="UTF-8" />
   </Target>
   <Target Condition="'$(Configuration)' == 'Debug'" Name="CopyMod" AfterTargets="PostBuildEvent">
     <RemoveDir Condition="Exists('$(ModsPath)/$(TargetName)')" Directories="$(ModsPath)/$(TargetName)" />
